@@ -85,7 +85,7 @@
     "UI",
     "UX"
   ],
-  "packageManager": "pnpm@9",
+  "packageManager": "pnpm@10.6.3",
   "scripts": {
     "serve": "vite serve ./example",
     "build": "vite build",

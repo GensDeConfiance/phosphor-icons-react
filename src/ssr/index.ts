@@ -1,4 +1,4 @@
- /* GENERATED FILE */
+/* GENERATED FILE */
 export { default as SSRBase } from "../lib/SSRBase";
 
 export * from "./Acorn";
@@ -1437,6 +1437,7 @@ export * from "./Tram";
 export * from "./Translate";
 export * from "./Trash";
 export * from "./TrashSimple";
+export * from "./TravelersFavorite";
 export * from "./TrayArrowDown";
 export * from "./TrayArrowUp";
 export * from "./Tray";
@@ -1503,6 +1504,7 @@ export * from "./Virus";
 export * from "./Visor";
 export * from "./Voicemail";
 export * from "./Volleyball";
+export * from "./Voucher";
 export * from "./Wall";
 export * from "./Wallet";
 export * from "./Warehouse";

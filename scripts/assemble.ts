@@ -65,7 +65,8 @@ function generateComponents(icons: AssetMap) {
 
     let defString = `\
 /* GENERATED FILE */
-import React, { ReactElement } from "react";
+import * as React from "react";
+import type { ReactElement } from "react";
 import { IconWeight } from "../lib";
 
 export default new Map<IconWeight, ReactElement>([
@@ -85,37 +86,43 @@ ${Object.entries(icon)
 
     let csrString = `
 /* GENERATED FILE */
-import React, { forwardRef } from "react";
+import * as React from "react";
 import type { Icon } from "../lib/types";
 import IconBase from "../lib/IconBase";
 import weights from "../defs/${name}";
 
 ${doc}
-const I: Icon = forwardRef((props, ref) => (
+const I: Icon = React.forwardRef((props, ref) => (
   <IconBase ref={ref} {...props} weights={weights} />
 ));
 
-I.displayName = "${name}";
-export { I as ${name}${
-      !!ALIASES[key] ? `, I as ${pascalize(ALIASES[key])}` : ""
+I.displayName = "${name}Icon";
+
+/** @deprecated Use ${name}Icon */
+export const ${name} = I;
+export { I as ${name}Icon${
+      !!ALIASES[key] ? `, I as ${pascalize(ALIASES[key])}Icon` : ""
     } }
 `;
 
     let ssrString = `
 /* GENERATED FILE */
-import React, { forwardRef } from "react";
+import * as React from "react";
 import type { Icon } from "../lib/types";
 import SSRBase from "../lib/SSRBase";
 import weights from "../defs/${name}";
 
 ${doc}
-const I: Icon = forwardRef((props, ref) => (
+const I: Icon = React.forwardRef((props, ref) => (
   <SSRBase ref={ref} {...props} weights={weights} />
 ));
 
-I.displayName = "${name}";
-export { I as ${name}${
-      !!ALIASES[key] ? `, I as ${pascalize(ALIASES[key])}` : ""
+I.displayName = "${name}Icon";
+
+/** @deprecated Use ${name}Icon */
+export const ${name} = I;
+export { I as ${name}Icon${
+      !!ALIASES[key] ? `, I as ${pascalize(ALIASES[key])}Icon` : ""
     } }
 `;
 
@@ -189,7 +196,7 @@ export * from "./${name}";
   }
 }
 
-function pascalize(str) {
+function pascalize(str: string) {
   return str
     .split("-")
     .map((substr) => substr.replace(/^\w/, (c) => c.toUpperCase()))

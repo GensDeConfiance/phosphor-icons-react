@@ -2,9 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import chalk from "chalk";
-import * as Core from "../core/src";
+import * as Core from "../core/src/index";
 
-const { IconStyle, icons } = (Core as any).default as typeof Core;
+// tsx can load the core sources as CommonJS, which puts the exports under `default`.
+const { IconStyle, icons } = ((Core as any).default ?? Core) as typeof Core;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
